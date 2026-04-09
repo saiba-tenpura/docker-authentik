@@ -44,9 +44,8 @@ services:
       - ./custom-templates:/templates
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.authentik.rule=HostRegexp(`${AUTHENTIK_URL}`)"
+      - "traefik.http.routers.authentik.rule=Host(`${AUTHENTIK_DOMAIN}`)"
       - "traefik.http.services.authentik.loadbalancer.server.port=9000"
-      - "traefik.http.routers.authentik.tls=true"
 
   worker:
     command: worker
