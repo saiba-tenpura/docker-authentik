@@ -6,7 +6,7 @@ services:
       - default
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-authentik}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?database password required}
       POSTGRES_USER: ${POSTGRES_USER:-authentik}
     healthcheck:
       interval: 30s
@@ -37,8 +37,9 @@ services:
       AUTHENTIK_POSTGRESQL__PASSWORD: ${POSTGRES_PASSWORD}
       AUTHENTIK_POSTGRESQL__USER: ${POSTGRES_USER:-authentik}
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?secret key required}
-    image: ghcr.io/goauthentik/server:2025.12.3
+    image: ghcr.io/goauthentik/server:2026.8.0
     restart: unless-stopped
+    shm_size: 512mb
     volumes:
       - ./data:/data
       - ./custom-templates:/templates
@@ -62,8 +63,9 @@ services:
       AUTHENTIK_POSTGRESQL__PASSWORD: ${POSTGRES_PASSWORD}
       AUTHENTIK_POSTGRESQL__USER: ${POSTGRES_USER:-authentik}
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?secret key required}
-    image: ghcr.io/goauthentik/server:2025.12.3
+    image: ghcr.io/goauthentik/server:2026.8.0
     restart: unless-stopped
+    shm_size: 512mb
     user: root
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
